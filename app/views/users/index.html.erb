@@ -1,0 +1,25 @@
+<% content_for :title, "Users" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="fw-bold">👥 All Users</h1>
+  <%= link_to "＋ New User", new_user_path, class: "btn btn-primary" %>
+</div>
+
+<div class="row">
+  <% @users.each do |user| %>
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">👤 <%= user.name %></h5>
+          <p class="card-text text-muted"><%= user.email %></p>
+          <p><strong>Tasks Assigned:</strong> <%= user.tasks.count %></p>
+        </div>
+        <div class="card-footer d-flex gap-2">
+          <%= link_to "View", user, class: "btn btn-sm btn-outline-primary" %>
+          <%= link_to "Edit", edit_user_path(user), class: "btn btn-sm btn-outline-warning" %>
+          <%= link_to "Delete", user, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
